@@ -4,7 +4,9 @@ import {
   LayoutDashboard, MapPin, Phone, Printer, QrCode, Receipt, ShieldCheck, Smartphone, Store, Users, Utensils,
 } from 'lucide-react';
 import { Logo, ThemeToggle } from '../components/ui.tsx';
+import { useEffect, useState } from 'react';
 import { useSession } from '../lib/session.tsx';
+import { api } from '../lib/api.ts';
 import { useDocumentTitle } from '../lib/useDocumentTitle.ts';
 import { useReveal } from '../lib/useReveal.ts';
 import { HeroDemo } from './landing/HeroDemo.tsx';
@@ -70,11 +72,28 @@ const PRICE_LIST = [
   msg('Меню и предзаказ'), msg('Брони по телефону'), msg('Статистика и журнал действий'),
 ];
 
+const DEMO_SLUG = 'demo';
+
+/** Кнопка демо показывается, только если демо-ресторан есть в базе (создаётся командой npm run seed). */
+function useDemoAvailable(): boolean {
+  const [available, setAvailable] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    api.get(`/api/public/r/${DEMO_SLUG}`, controller.signal).then(
+      () => setAvailable(true),
+      () => setAvailable(false),
+    );
+    return () => controller.abort();
+  }, []);
+  return available;
+}
+
 export function Landing() {
   const { t, tn } = useI18n();
   const { user } = useSession();
   useDocumentTitle(t('Stolik — онлайн-бронь столиков для ресторанов'));
   useReveal();
+  const hasDemo = useDemoAvailable();
   const ctaTo = user ? '/admin' : '/register';
   const ctaLabel = user ? t('Открыть панель') : t('Начать бесплатно');
 
@@ -120,7 +139,7 @@ export function Landing() {
             </p>
             <div className="hero__cta">
               <Link className="btn btn--primary btn--lg" to={ctaTo}>{ctaLabel} <ArrowRight aria-hidden="true" /></Link>
-              {import.meta.env.DEV && <Link className="btn btn--lg" to="/r/demo">{t('Демо-страница брони')}</Link>}
+              {hasDemo && <Link className="btn btn--lg" to={`/r/${DEMO_SLUG}`}>{t('Демо-страница брони')}</Link>}
             </div>
             <dl className="hero__facts">
               <div><dt className="num">30</dt><dd>{t('дней бесплатно, без карты')}</dd></div>
