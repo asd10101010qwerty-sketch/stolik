@@ -1,0 +1,126 @@
+/*
+  Stolik — дизайн-токены.
+  Образ: книга броней ресторана. Тёплая бумага, чернила, гранатовый акцент, линейки вместо карточек.
+*/
+
+:root {
+  /* Типографика */
+  --font-display: 'Literata Variable', 'Literata', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 1.4rem + 2.4vw, 2.875rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Отступы: шаг 4px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Скругления: сдержанные, без «пилюль» */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+
+  --control-h: 44px;
+  --control-h-sm: 36px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+
+  /* Брейкпоинты (для справки; в media-запросах числа): 640 / 900 / 1200 */
+
+  color-scheme: light;
+
+  /* Светлая тема */
+  --bg: #f5efe4;
+  --bg-sunken: #ede5d6;
+  --surface: #fffcf6;
+  --surface-2: #f9f4ea;
+  --ink: #1d1a15;
+  --ink-2: #4a443b;
+  --muted: #6e665a;
+  --line: #e0d6c4;
+  --line-strong: #c9bca5;
+
+  --accent: #a8321c;
+  --accent-hover: #8c2714;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6dfd6;
+
+  --success: #2d6a43;
+  --success-soft: #dcebdf;
+  --warning: #8a5d00;
+  --warning-soft: #f5e8c8;
+  --danger: #b0261b;
+  --danger-soft: #f8dcd8;
+  --info: #2c5784;
+  --info-soft: #dbe6f2;
+
+  --focus: #2c5784;
+  --shadow-pop: 0 12px 32px -12px rgb(40 28 10 / 0.28), 0 2px 6px rgb(40 28 10 / 0.08);
+  --overlay: rgb(29 26 21 / 0.45);
+
+  /* План зала */
+  --floor: #efe7d8;
+  --floor-grid: #e2d8c5;
+  --table-free: #fffcf6;
+  --table-busy: #ddd3c1;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #14120f;
+  --bg-sunken: #0f0e0b;
+  --surface: #1d1a16;
+  --surface-2: #25211c;
+  --ink: #f1ebe1;
+  --ink-2: #d3cabb;
+  --muted: #a39a8c;
+  --line: #38322a;
+  --line-strong: #4d4539;
+
+  --accent: #e2694e;
+  --accent-hover: #ec8269;
+  --accent-ink: #1a0d08;
+  --accent-soft: #3d211a;
+
+  --success: #6cc08a;
+  --success-soft: #1d3326;
+  --warning: #e2b04f;
+  --warning-soft: #362a12;
+  --danger: #f07a6c;
+  --danger-soft: #3d1c18;
+  --info: #7fb1e6;
+  --info-soft: #1a2a3b;
+
+  --focus: #7fb1e6;
+  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  --overlay: rgb(0 0 0 / 0.6);
+
+  --floor: #1a1814;
+  --floor-grid: #26221c;
+  --table-free: #25211c;
+  --table-busy: #2e2923;
+}
